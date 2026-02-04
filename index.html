@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Birthday</title>
+
+  <style>
+    body {
+      margin: 0;
+      background: linear-gradient(135deg, #0f172a, #1e293b, #020617);
+      color: white;
+      font-family: 'Comic Sans MS', cursive;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .screen {
+      display: none;
+      height: 100vh;
+      padding-top: 100px;
+      position: relative;
+    }
+
+    .active {
+      display: block;
+    }
+
+    button {
+      padding: 15px 30px;
+      font-size: 18px;
+      margin-top: 30px;
+      border-radius: 30px;
+      border: none;
+      cursor: pointer;
+      background: pink;
+    }
+
+    /* Floating elements */
+    .float {
+      position: absolute;
+      font-size: 28px;
+      opacity: 0.5;
+      animation: floatUp 7s linear;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(110vh); }
+      to { transform: translateY(-10vh); }
+    }
+
+    .angel {
+      font-size: 48px;
+      animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #60a5fa; }
+      to { text-shadow: 0 0 30px #93c5fd; }
+    }
+
+    img.photo {
+      width: 220px;
+      border-radius: 20px;
+      box-shadow: 0 0 20px rgba(255,255,255,0.3);
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- AUDIO -->
+<audio id="happyMusic" src="happy.mp3.mp3"></audio>
+<audio id="favMusic" src="song.mp3.mp3"></audio>
+<audio id="khatMusic" src="khat.mpeg.mp3"></audio>
+
+<!-- SCREEN 1 -->
+<div class="screen active" id="screen1">
+  <h1>Happy Birthday Divyansh 🎂</h1>
+  <p>✨ 5 Feb ✨</p>
+  <button onclick="start()">Tap</button>
+</div>
+
+<!-- SCREEN 2 -->
+<div class="screen" id="screen2">
+  <h1>Happy Birthday My Babygirl 🐥🎀</h1>
+  <button onclick="goTo(3)">Let’s Celebrate 🎉</button>
+</div>
+
+<!-- SCREEN 3 -->
+<div class="screen" id="screen3">
+  <img src="divyansh.jpg" class="photo"><br><br>
+  <button onclick="playFav()">Play Your Fav Music 🎶</button><br>
+  <button onclick="goTo(4)">Final Message 💌</button>
+</div>
+
+<!-- SCREEN 4 -->
+<div class="screen" id="screen4">
+  <h1>Happy Birthday Divu 🎂</h1>
+  <p>
+    May your life always be filled with love, laughter  
+    and moments that make your heart smile 💖
+  </p>
+  <button onclick="playKhat()">Tap to Play Music 🎵</button>
+</div>
+
+<!-- SCREEN 5 -->
+<div class="screen" id="screen5">
+  <div class="angel">Best Wishes</div>
+  <p>From Angel 😇💫</p>
+</div>
+
+<script>
+  function goTo(n) {
+    document.querySelectorAll('.screen')
+      .forEach(s => s.classList.remove('active'));
+    document.getElementById('screen' + n)
+      .classList.add('active');
+  }
+
+  function start() {
+    happyMusic.currentTime = 0;
+    happyMusic.play();
+    goTo(2);
+  }
+
+  function playFav() {
+    happyMusic.pause();
+    favMusic.currentTime = 0;
+    favMusic.play();
+  }
+
+  function playKhat() {
+    favMusic.pause();
+    khatMusic.currentTime = 0;
+    khatMusic.play();
+    goTo(5);
+  }
+
+  /* SAFE BACKGROUND ANIMATIONS */
+  const items = ["5 Feb ✨", "❤️", "⭐", "🌸", "🎈"];
+
+  setInterval(() => {
+    const el = document.createElement("div");
+    el.className = "float";
+    el.innerText = items[Math.floor(Math.random() * items.length)];
+    el.style.left = Math.random() * 100 + "vw";
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 7000);
+  }, 600);
+</script>
+
+</body>
+</html>
